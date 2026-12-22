@@ -1,0 +1,16 @@
+project_id = "cdxuygyjgnktpzlxkknf"
+
+[functions.generate-sitemap]
+verify_jwt = false
+
+[functions.send-order-email]
+verify_jwt = false
+
+[functions.send-sms]
+verify_jwt = false
+
+[functions.send-login-otp]
+verify_jwt = false
+
+[functions.bootstrap-admin]
+verify_jwt = false

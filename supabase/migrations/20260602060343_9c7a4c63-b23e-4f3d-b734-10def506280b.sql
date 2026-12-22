@@ -1,0 +1,1 @@
+ALTER TABLE public.cart ADD COLUMN IF NOT EXISTS unit_price numeric; ALTER TABLE public.cart ADD COLUMN IF NOT EXISTS original_unit_price numeric;

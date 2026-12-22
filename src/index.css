@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Restara Brand Colors - Blue gradient theme */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 200 82% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-dark: 205 62% 33%;
+    --primary-light: 198 78% 60%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 48%;
+
+    --accent: 198 78% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 200 82% 48%;
+
+    --radius: 0.5rem;
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Restara gradient */
+    --gradient-primary: linear-gradient(135deg, hsl(198 78% 60%), hsl(200 82% 48%));
+    --gradient-dark: linear-gradient(135deg, hsl(200 82% 48%), hsl(205 62% 33%));
+  }
+
+  .dark {
+    --background: 215 25% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 200 82% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-dark: 205 62% 33%;
+    --primary-light: 198 78% 60%;
+
+    --secondary: 215 25% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 215 25% 16%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 198 78% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 198 78% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Reserve space for the mobile bottom nav so content isn't covered */
+  @media (max-width: 1023px) {
+    body {
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
